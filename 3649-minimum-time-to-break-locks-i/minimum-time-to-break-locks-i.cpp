@@ -5,6 +5,7 @@ public:
             mini = min(mini, step);
             return;
         }
+        if (mini <= step) return;
         for (int i = 0; i < strength.size(); ++i) {
             if (strength[i]) {
                 int prev = strength[i];
