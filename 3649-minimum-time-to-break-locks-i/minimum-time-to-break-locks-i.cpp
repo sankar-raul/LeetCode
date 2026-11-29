@@ -16,6 +16,7 @@ public:
                 strength[i] = prev;
             }
         }
+        return;
     }
     int findMinimumTime(vector<int>& strength, int k) {
         int mini = 1e9;
