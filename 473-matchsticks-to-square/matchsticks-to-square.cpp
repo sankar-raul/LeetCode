@@ -13,9 +13,8 @@ class Solution {
             if (current_len + sticks[i] > len_per_side || sticks[i] == previous) continue;
             if (sticks[i]) {
                 int prev = sticks[i];
-                if (sticks[i] + current_len > len_per_side) continue;
                 sticks[i] = 0;
-                int can = backtrace(sticks, idx+1, len_per_side, current_side, current_len + prev);
+                int can = backtrace(sticks, i+1, len_per_side, current_side, current_len + prev);
                 sticks[i] = prev;
                 if (can) return true;
                 previous = prev;
