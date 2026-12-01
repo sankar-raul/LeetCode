@@ -1,28 +1,24 @@
 class Solution {
-    bool backtrace(vector<int>& sticks, int idx, double len_per_side, int current_side, double current_len) {
-        if (current_side == 4) {
-            return true;
-        }
-        if (current_len > len_per_side) return false;
-        if (current_len == len_per_side) {
-            return backtrace(sticks, 0, len_per_side,
-                     current_side + 1, 0);
+public:
+    bool backtrack(vector<int>& sticks, double target, int n, int idx, int side, int current_len) {
+        if (side == 4) return true;
+        
+        if (current_len == target) {
+            return backtrack(sticks, target, n, 0, side+1, 0);
         }
         int previous = -1;
-        for (int i = idx; i < sticks.size(); ++i) {
-            if (current_len + sticks[i] > len_per_side || sticks[i] == previous) continue;
-            if (sticks[i]) {
-                int prev = sticks[i];
-                sticks[i] = 0;
-                int can = backtrace(sticks, i+1, len_per_side, current_side, current_len + prev);
-                sticks[i] = prev;
-                if (can) return true;
-                previous = prev;
+        for (int i = idx; i < n; ++i) {
+            if (!sticks[i] || sticks[i] + current_len > target || sticks[i] == previous) continue;
+            int prev = sticks[i];
+            sticks[i] = 0;
+            if (backtrack(sticks, target, n, i + 1, side, current_len + prev)) {
+                return true;
             }
+            sticks[i] = prev;
+            previous = prev;
         }
         return false;
     }
-public:
     bool makesquare(vector<int>& matchsticks) {
         double sum = 0;
         int n = matchsticks.size();
@@ -30,10 +26,9 @@ public:
             sum += matchsticks[i];
         }
         if (fmod(sum, 4) != 0) return false;
-        sort(matchsticks.rbegin(), matchsticks.rend());
-        double len_per_side = sum / 4;
-        if (matchsticks[0] > len_per_side) return false;
-        // cout << len_per_side << endl;
-        return backtrace(matchsticks, 0, len_per_side, 1, 0);
+        sort(matchsticks.begin(), matchsticks.end(), greater<int>());
+        double target = sum / 4;
+        if (matchsticks[0] > target) return false;
+        return backtrack(matchsticks, target, n, 0, 0, 0);
     }
 };
