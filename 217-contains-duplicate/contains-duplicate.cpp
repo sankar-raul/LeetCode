@@ -6,8 +6,7 @@ public:
         us.max_load_factor(0.9);
         us.reserve(n);
         for (int i = 0; i < n; ++i) {
-            if (us.find(nums[i]) != us.end()) return true;
-            us.insert(nums[i]);
+            if (!us.insert(nums[i]).second) return true;
         }
         return false;
     }
