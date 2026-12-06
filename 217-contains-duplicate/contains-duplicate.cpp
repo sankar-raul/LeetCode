@@ -2,7 +2,7 @@ class Solution {
 public:
     bool containsDuplicate(vector<int>& nums) {
         unordered_set<int> us;
-        us.max_load_factor(10);
+        us.max_load_factor(0.9);
         us.reserve(1e5);
         int n = nums.size();
         for (int i = 0; i < n; ++i) {
