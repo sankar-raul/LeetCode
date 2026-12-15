@@ -9,11 +9,11 @@ public:
     Trie() : root(new TrieNode()) {
         
     }
-    
     void insert(string word) {
         TrieNode* curr = root;
-        for (char &ch : word) {
-            int idx = ch - 'a';
+        int n = word.size();
+        for (int i = 0; i < n; ++i) {
+            int idx = word[i] - 'a';
             if (!curr->children[idx]) {
                 curr->children[idx] = new TrieNode();
             }
@@ -24,8 +24,9 @@ public:
     
     bool search(string word) {
         TrieNode* curr = root;
-        for (char ch : word) {
-            int idx = ch - 'a';
+        int n = word.size();
+        for (int i = 0; i < n; ++i) {
+            int idx = word[i] - 'a';
             if (!curr->children[idx]) return false;
             curr = curr->children[idx];
         }
@@ -34,8 +35,9 @@ public:
     
     bool startsWith(string prefix) {
         TrieNode* curr = root;
-        for (char ch : prefix) {
-            int idx = ch - 'a';
+        int n = prefix.size();
+        for (int i = 0; i < n; ++i) {
+            int idx = prefix[i] - 'a';
             if (!curr->children[idx]) return false;
             curr = curr->children[idx];
         }
