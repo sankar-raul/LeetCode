@@ -20,7 +20,9 @@ class StreamChecker {
     bool search() {
         int n = stream.size(), idx;
         Trie* curr = root;
+        int limit = 200;
         for (int i = n - 1; i >= 0; --i) {
+            if (!limit--) return false;
             idx = stream[i] - 'a';
             if (!curr->next[idx]) return false;
             curr = curr->next[idx];
