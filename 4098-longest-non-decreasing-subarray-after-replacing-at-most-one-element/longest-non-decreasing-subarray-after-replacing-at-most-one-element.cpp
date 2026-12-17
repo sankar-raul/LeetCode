@@ -4,7 +4,6 @@ public:
         int n = nums.size();
         vector<int> prefix(n, 1);
         vector<int> sufix(n, 1);
-        int pre = 0;
         int res = 1;
         for (int i = 1; i < n; ++i) {
             if (nums[i] >= nums[i-1]) {
